@@ -83,9 +83,11 @@ g2.metric(f"Correlação em {ano}", fmt(r_ano, 2),
 g2.line_chart([{"ano": str(a), "correlação": r} for a, r in por_ano.items() if r is not None],
               x="ano", y="correlação", height=220)
 
-r_fim = por_ano[anos[-1]]
-leitura = (f"Em {anos[0]} a correlação era {fmt(r_inicio, 2)} e em {anos[-1]} ficou em {fmt(r_fim, 2)}. ")
-if r_inicio is not None and r_fim is not None and r_fim < r_inicio - 0.2:
-    leitura += ("A ligação ficou mais fraca: as internações caíram mais rápido que a falta de saneamento, e o DF, "
-                "que tem a melhor cobertura, teve aumento de internações. ")
+r_penultimo, r_fim = por_ano[anos[-2]], por_ano[anos[-1]]
+leitura = (f"A correlação era {fmt(r_inicio, 2)} em {anos[0]}, {fmt(r_penultimo, 2)} em {anos[-2]} "
+           f"e {fmt(r_fim, 2)} em {anos[-1]}. ")
+if r_penultimo is not None and r_fim is not None and r_penultimo - r_fim > 0.2:
+    leitura += (f"A queda de {anos[-1]} pede cuidado: nesse ano a série tem saltos grandes de um ano para o outro "
+                "(as internações do DF, que tem a melhor cobertura, triplicaram), o que pode ser mudança na base "
+                "de dados e não só mudança real. ")
 st.caption(leitura + "Correlação não prova causa: ela só mostra se os dois números sobem e descem juntos entre as UFs.")

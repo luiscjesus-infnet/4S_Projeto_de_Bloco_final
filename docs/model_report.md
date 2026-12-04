@@ -30,12 +30,16 @@ Algumas escolhas e por quê:
 
 Para saber se a falta de saneamento e as internações "andam juntas" entre as UFs, calculo a correlação de Pearson ano a ano (`correlacao()` em `src/analise.py`, Python puro). O resultado aparece na página Evolução, com um gráfico de dispersão por ano e a linha da correlação de 2010 a 2024.
 
-| Comparação com internações por 10 mil | 2010 | 2024 |
-|---|---|---|
-| % sem acesso à água | 0,62 | 0,18 |
-| % sem coleta de esgoto | 0,57 | -0,06 |
+| Comparação com internações por 10 mil | 2010 | 2023 | 2024 |
+|---|---|---|---|
+| % sem acesso à água | 0,62 | 0,54 | 0,18 |
+| % sem coleta de esgoto | 0,57 | 0,34 | -0,06 |
 
-Em 2010 a relação era moderada: as UFs com menos saneamento tinham mais internações. Em 2024 ela quase sumiu, porque as internações caíram muito mais rápido que a falta de saneamento (média das UFs: de 42,0 para 17,0 internações a cada 10 mil, enquanto a parcela sem esgoto foi de 73,0% para 58,4%). O DF também pesa: tem a melhor cobertura do país, mas as internações subiram. **Correlação não prova causa**, e com 27 pontos por ano um caso fora do padrão muda bastante o número. Por isso uso a correlação como contexto, não como componente do índice.
+Em 2010 a relação era moderada: as UFs com menos saneamento tinham mais internações. Até 2023 ela foi enfraquecendo aos poucos, mais no esgoto que na água, porque as internações caíram muito mais rápido que a falta de saneamento (média das UFs: de 42,0 para 17,0 internações a cada 10 mil, enquanto a parcela sem esgoto foi de 73,0% para 58,4%).
+
+Em 2024 a correlação despencou, e aqui tive cuidado antes de concluir. Conferi o efeito dos saltos da série: tirar o Amapá e o Piauí, que têm os maiores saltos em água, quase não muda o número (0,19). O que pesa é o DF, que tem a melhor cobertura do país e cujas internações triplicaram de um ano para o outro (de 11,8 para 35,5 a cada 10 mil). Sem o DF, a correlação de 2024 com a falta de água sobe para 0,31. Por isso leio 2024 com cautela: pode ser mudança na base de dados, e não só mudança real.
+
+**Correlação não prova causa**, e com 27 pontos por ano um caso fora do padrão muda bastante o número. Por isso uso a correlação como contexto, não como componente do índice.
 
 ## 3. Escolha do modelo de linguagem
 

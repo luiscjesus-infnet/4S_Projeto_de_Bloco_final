@@ -67,7 +67,7 @@ Evolução ao longo dos TPs: no TP1 só havia uma amostra do IBGE; no TP2 entrou
 | meta_esgoto_ano / situação | ano em que a % sem esgoto chega a 10% | 2 já cumprem, 2 no prazo, 13 atrasadas, 10 não chegam | | |
 | quebras | anos com salto de mais de 10 p.p. em relação ao ano anterior | 13 UFs com pelo menos um salto (ex.: AP 2022 e 2024, PI 2024) | | |
 | indice (prioridade) | média ponderada de cobertura, ritmo e saúde, cada um normalizado de 0 a 100 entre as UFs | 6,8 (SP) | 44,5 | 96,3 (MA) |
-| correlação (página Evolução) | correlação de Pearson, entre as 27 UFs e ano a ano, da % sem água ou sem esgoto com as internações por 10 mil (`correlacao()` em `src/analise.py`) | água: 0,62 (2010) → 0,18 (2024) | | esgoto: 0,57 (2010) → -0,06 (2024) |
+| correlação (página Evolução) | correlação de Pearson, entre as 27 UFs e ano a ano, da % sem água ou sem esgoto com as internações por 10 mil (`correlacao()` em `src/analise.py`). Água: 0,62 (2010), 0,54 (2023), 0,18 (2024); esgoto: 0,57, 0,34 e -0,06. A queda de 2024 coincide com as internações do DF triplicando de um ano para o outro | - | - | - |
 
 ### 3.3 Dados produzidos pela IA e pela avaliação (TP5)
 
