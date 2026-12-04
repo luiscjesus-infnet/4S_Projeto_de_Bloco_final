@@ -8,7 +8,7 @@ Relatório de encerramento do projeto: o que foi entregue, o que os dados respon
 
 | Entrega | Para quem | Onde |
 |---|---|---|
-| **Painel Streamlit** com 10 páginas: Início, Prioridades, Panorama, Evolução, Notícias, Assistente, Análise de texto, Como a IA funciona, API do projeto, Enviar e baixar arquivos | analista de ONG ou secretaria | `app.py` e `paginas/`; online no Streamlit Cloud (as páginas de dados) e completo na máquina local |
+| **Painel Streamlit** com 10 páginas: Início, Prioridades, Panorama, Evolução, Notícias, Assistente, Análise de texto, Como a IA funciona, API do projeto, Enviar e baixar arquivos | analista de ONG ou secretaria | `app.py` e `paginas/`; online em [https://painel-ods6-saneamento.streamlit.app](https://painel-ods6-saneamento.streamlit.app) (as páginas de dados) e completo na máquina local |
 | **Assistente com memória da conversa** | analista que quer perguntar em vez de procurar na tabela | página "Assistente do painel" e `POST /conversar` |
 | **API FastAPI** com 13 rotas documentadas em `/docs` | outro sistema (de uma secretaria, por exemplo) | `api/` |
 | **Coletas** pela API do IBGE, com BeautifulSoup e com Selenium | quem for atualizar os dados | `src/coleta_*.py`, `src/ibge.py` |
@@ -66,7 +66,7 @@ O resultado se mantém quando mudo os pesos: o Maranhão fica entre os 5 primeir
 
 ## 6. Como usar
 
-- **Online**: o painel publicado no Streamlit Cloud mostra as páginas de dados (Início, Prioridades, Panorama, Evolução, Notícias, Como a IA funciona, arquivos). O assistente e a análise de texto precisam da API e do modelo, que não cabem no plano gratuito.
+- **Online**: o painel publicado no Streamlit Cloud (https://painel-ods6-saneamento.streamlit.app) mostra as páginas de dados (Início, Prioridades, Panorama, Evolução, Notícias, Como a IA funciona, arquivos). O assistente e a análise de texto precisam da API e do modelo, que não cabem no plano gratuito.
 - **Na máquina**: `python iniciar.py`. Na primeira vez ele baixa o modelo (~3 GB); depois sobe a API e o painel juntos e abre o navegador. O passo a passo e os problemas comuns estão no `README.md`.
 - **Por outro sistema**: a API em `http://127.0.0.1:8000/docs`.
 

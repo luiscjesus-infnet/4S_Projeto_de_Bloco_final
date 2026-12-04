@@ -79,7 +79,7 @@ Usei o TDSP como guia. A coluna do CRISP-DM mostra a fase equivalente, porque as
 | Business Understanding | 1. Entendimento do negócio | pergunta de negócio, público, ODS, KPIs, riscos | este Charter |
 | Data Acquisition & Understanding | 2. Entendimento dos dados e 3. Preparação dos dados | API do IBGE, BeautifulSoup e Selenium; conversão de números, junção das UFs, marcação de saltos; dicionário de dados | `src/coleta_*.py`, `src/ibge.py`, `src/dados.py`, [Data Summary Report](data_summary_report.md) |
 | Modeling | 4. Modelagem e 5. Avaliação | tendência, meta de 2033, índice de prioridade e correlação; modelo de linguagem escolhido por benchmark e memória escolhida por avaliação | `src/analise.py`, `src/benchmark_llm.py`, `src/avaliar_memoria.py`, `data/avaliacao/`, [Model Report](model_report.md) |
-| Deployment | 6. Implantação | painel Streamlit (10 páginas, também publicado no Streamlit Cloud), API FastAPI (13 rotas), `iniciar.py` para subir tudo com um comando | `app.py`, `paginas/`, `api/`, `iniciar.py`, `README.md` |
+| Deployment | 6. Implantação | painel Streamlit (10 páginas, também publicado no [Streamlit Cloud](https://painel-ods6-saneamento.streamlit.app)), API FastAPI (13 rotas), `iniciar.py` para subir tudo com um comando | `app.py`, `paginas/`, `api/`, `iniciar.py`, `README.md` |
 | Customer Acceptance | 5. Avaliação (do ponto de vista do negócio) | KPIs medidos, testes da API e da conversa, limites assumidos | [Exit Report](exit_report.md) |
 
 ## Estrutura de pastas

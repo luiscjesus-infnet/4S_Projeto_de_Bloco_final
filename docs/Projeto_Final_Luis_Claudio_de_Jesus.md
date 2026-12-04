@@ -2,7 +2,8 @@
 
 **Aluno:** Luis Claudio de Jesus  
 **Projeto:** Painel ODS 6 - água e esgoto por UF  
-**Repositório:** <https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final>
+**Repositório:** <https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final>  
+**Painel online:** <https://painel-ods6-saneamento.streamlit.app>
 
 **Declaração:** Usei um assistente de IA (Claude) como apoio na escrita e revisão do código e do texto e na criação de documentações; os testes, as medições e as decisões foram conferidos por mim.
 
@@ -13,6 +14,7 @@
 | O quê | Link |
 |---|---|
 | Repositório final (código, dados processados e documentação) | <https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final> |
+| Painel online (Streamlit Community Cloud) | <https://painel-ods6-saneamento.streamlit.app> |
 | Como rodar, problemas comuns e publicação online (README) | [README.md](https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final/blob/main/README.md) |
 | Project Charter | [docs/project_charter.md](https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final/blob/main/docs/project_charter.md) |
 | Data Summary Report (com o dicionário de dados) | [docs/data_summary_report.md](https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final/blob/main/docs/data_summary_report.md) |
@@ -151,7 +153,7 @@ python iniciar.py
 
 O `iniciar.py` baixa o modelo na primeira vez (~3 GB), sobe a API e o painel juntos e abre o navegador. Os pesos do modelo não estão no GitHub, por causa do tamanho, mas o script baixa sozinho. O serviço externo de IA é opcional e usa a chave de quem roda, num `.env` que não vai para o Git. A forma manual, os requisitos e as soluções para os problemas mais comuns estão no [README](https://github.com/luiscjesus-infnet/4S_Projeto_de_Bloco_final/blob/main/README.md).
 
-**Online:** o painel pode ser publicado no Streamlit Community Cloud sem configuração extra. As páginas de dados funcionam lá. O assistente e a análise de texto precisam da API e do modelo de ~3 GB, que não cabem no limite de memória do plano gratuito, por isso ficam para a execução local.
+**Online:** o painel está publicado no Streamlit Community Cloud, em <https://painel-ods6-saneamento.streamlit.app>. As páginas de dados funcionam lá. O assistente e a análise de texto precisam da API e do modelo de ~3 GB, que não cabem no limite de memória do plano gratuito, por isso ficam para a execução local.
 
 ## 9. Limitações
 

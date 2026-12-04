@@ -10,6 +10,8 @@ Autor: Luis Claudio de Jesus
 - **IA**: assistente com **memória da conversa** e tema, sentimento e resumo das notícias, com o modelo **Qwen2.5-1.5B-Instruct rodando na própria máquina**. O assistente também pode usar um serviço externo compatível com a OpenAI (chave no `.env`)
 - **Apresentação**: painel Streamlit com 10 páginas e API FastAPI com 13 rotas
 
+**Painel online:** <https://painel-ods6-saneamento.streamlit.app> (as páginas de dados; o assistente e a análise de texto rodam na máquina local, ver "Publicação online").
+
 Nesta versão final: script `iniciar.py` para subir a API e o painel com um comando, campo do assistente travado enquanto o modelo responde, nuvem de palavras nas notícias e correlação entre saneamento e internações na página Evolução.
 
 ## Documentação
@@ -82,7 +84,7 @@ python -m src.testar_api             # testes da API (com a API rodando)
 
 ## Publicação online (Streamlit Community Cloud)
 
-O painel é publicado no Streamlit Community Cloud sem nenhuma configuração extra: em share.streamlit.io, "Create app", repositório `luiscjesus-infnet/4S_Projeto_de_Bloco_final`, branch `main`, arquivo `app.py`.
+O painel está publicado em <https://painel-ods6-saneamento.streamlit.app>. Para publicar de novo, não precisa de nenhuma configuração extra: em share.streamlit.io, "Create app", repositório `luiscjesus-infnet/4S_Projeto_de_Bloco_final`, branch `main`, arquivo `app.py`. Cada `git push` na `main` atualiza o app sozinho.
 
 - **O que funciona online**: Início, Prioridades, Panorama, Evolução, Notícias, Como a IA funciona e Enviar e baixar arquivos. Os dados processados estão no repositório e os cálculos são em Python puro.
 - **O que só funciona na máquina**: o assistente, a análise de texto e a página da API. Elas dependem da API e do modelo de ~3 GB, que não cabem no limite de cerca de 1 GB de memória do plano gratuito. Online, essas páginas avisam isso, e o resto do painel continua funcionando.
