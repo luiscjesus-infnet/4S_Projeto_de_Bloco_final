@@ -48,6 +48,6 @@ with st.sidebar:
     atualizacao = [f["atualizado_em"] for f in info_fontes() if f["tecnica"] == "Selenium"]
     if atualizacao and atualizacao[0]:
         st.caption(f"Última coleta da série histórica: {atualizacao[0]}.")
-    st.caption("Projeto de Bloco - INFNET - TP5")
+    st.caption("Projeto de Bloco - INFNET")
 
 pg.run()

@@ -1,3 +1,6 @@
+import html
+import random
+
 import streamlit as st
 
 from src import dados
@@ -5,6 +8,23 @@ from src.comum import obter_noticias
 from src.dados import contar_palavras
 
 TEMAS_SANEAMENTO = {"abastecimento", "qualidade", "esgoto", "saude", "investimento"}
+CORES_NUVEM = ["#1f77b4", "#2a9d8f", "#e76f51", "#6a4c93", "#d4a017", "#457b9d"]
+
+
+def nuvem_de_palavras(frequencia):
+    """Cada palavra com tamanho proporcional ao número de vezes que aparece nos textos."""
+    maior, menor = frequencia[0][1], frequencia[-1][1]
+    palavras = list(frequencia)
+    random.Random(6).shuffle(palavras)  # embaralha sempre do mesmo jeito para a nuvem não mudar a cada clique
+    partes = []
+    for i, (palavra, vezes) in enumerate(palavras):
+        peso = (vezes - menor) / (maior - menor) if maior > menor else 1
+        partes.append(
+            f'<span title="{vezes} vezes" style="font-size:{0.9 + peso * 2:.2f}em; '
+            f'color:{CORES_NUVEM[i % len(CORES_NUVEM)]}; font-weight:{700 if peso > 0.5 else 400}; '
+            f'margin:0 0.3em; line-height:1.4; white-space:nowrap">{html.escape(palavra)}</span>'
+        )
+    return f'<div style="text-align:center; padding:0.5em 0">{" ".join(partes)}</div>'
 
 st.title("📰 Notícias")
 st.caption("Notícias da Agência Brasil (meio ambiente e saúde) coletadas com BeautifulSoup, sob licença Creative Commons. "
@@ -66,8 +86,16 @@ if com_ia:
     g2.caption("⚠️ O tema \"saude\" do modelo às vezes pega doenças que não têm a ver com água "
                "(o mesmo erro do benchmark do TP4). Abra a notícia para conferir.")
 
+textos = [f"{n['titulo']} {n['resumo']} {n['texto']}" for n in filtradas]
+nuvem = contar_palavras(textos, quantidade=40)
+if nuvem:
+    st.subheader("Nuvem de palavras das notícias filtradas")
+    st.html(nuvem_de_palavras(nuvem))
+    st.caption("Quanto maior a palavra, mais vezes ela aparece nos textos (palavras com 4 letras ou mais, sem as "
+               "muito comuns). Passe o mouse sobre uma palavra para ver quantas vezes ela aparece.")
+
 st.subheader("Termos mais frequentes (palavras com 4 letras ou mais)")
-frequencia = contar_palavras([f"{n['titulo']} {n['resumo']} {n['texto']}" for n in filtradas])
+frequencia = contar_palavras(textos)
 st.bar_chart([{"termo": p, "vezes": q} for p, q in frequencia], x="termo", y="vezes", height=280, sort=False)
 
 st.subheader("Notícias")

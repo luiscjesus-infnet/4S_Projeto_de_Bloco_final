@@ -45,6 +45,22 @@ def tendencia(pontos):
     return cima / baixo
 
 
+def correlacao(xs, ys):
+    """Correlação de Pearson entre duas listas: perto de 1, andam juntas; perto de 0, não têm relação."""
+    pares = [(x, y) for x, y in zip(xs, ys) if x is not None and y is not None]
+    if len(pares) < 3:
+        return None
+    n = len(pares)
+    media_x = sum(x for x, _ in pares) / n
+    media_y = sum(y for _, y in pares) / n
+    cima = sum((x - media_x) * (y - media_y) for x, y in pares)
+    desvio_x = math.sqrt(sum((x - media_x) ** 2 for x, _ in pares))
+    desvio_y = math.sqrt(sum((y - media_y) ** 2 for _, y in pares))
+    if desvio_x == 0 or desvio_y == 0:
+        return None
+    return cima / (desvio_x * desvio_y)
+
+
 def ano_da_meta(valor_atual, inclinacao, meta):
     """
     Em que ano a UF chega à meta mantendo o ritmo. Devolve (ano, situacao):
