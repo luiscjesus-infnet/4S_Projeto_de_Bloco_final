@@ -21,16 +21,19 @@ NOME_MOTOR = {"local": "Modelo local", "api": "Serviço externo"}
 # ---------------------------------------------------------------- estado da conversa (por usuário)
 st.session_state.setdefault("chat_mensagens", [])    # o que aparece na tela (com as medidas de cada resposta)
 st.session_state.setdefault("chat_notas", None)      # notas devolvidas pela API na última resposta
-st.session_state.setdefault("chat_pendente", None)   # pergunta vinda de um botão de sugestão
+st.session_state.setdefault("chat_em_andamento", None)  # pergunta que o modelo está respondendo agora
+st.session_state.setdefault("chat_erro", None)
 
 
 def nova_conversa():
     st.session_state["chat_mensagens"] = []
     st.session_state["chat_notas"] = None
+    st.session_state["chat_em_andamento"] = None
+    st.session_state["chat_erro"] = None
 
 
-def usar_sugestao(texto):
-    st.session_state["chat_pendente"] = texto
+def enviar(texto=None):
+    st.session_state["chat_em_andamento"] = texto or st.session_state["chat_campo"]
 
 
 st.title("💬 Assistente do painel")
@@ -46,6 +49,8 @@ if erro:
     st.info("O assistente depende da API do projeto. Na raiz do projeto: `uvicorn api.main:app`. "
             "As outras páginas do painel continuam funcionando.")
     st.stop()
+
+pergunta = st.session_state["chat_em_andamento"]
 
 disponiveis = [m for m in status["motores"] if m["disponivel"]]
 if not disponiveis:
@@ -70,15 +75,14 @@ with st.sidebar:
                                key="chat_memoria")
         st.caption("A recomendada manda ao modelo as 2 últimas trocas e as notas da conversa. "
                    "As outras existem para comparar (ver a página Como a IA funciona).")
-    st.button("🧹 Nova conversa", on_click=nova_conversa, width="stretch")
+    st.button("🧹 Nova conversa", on_click=nova_conversa, width="stretch", disabled=pergunta is not None)
 
 col_chat, col_memoria = st.columns([2.4, 1], gap="large")
 
 # ---------------------------------------------------------------- conversa
-pergunta = st.chat_input("Escreva sua pergunta sobre os dados do painel")
-if st.session_state["chat_pendente"]:
-    pergunta = st.session_state["chat_pendente"]
-    st.session_state["chat_pendente"] = None
+# enquanto o modelo escreve, o campo fica travado para a pergunta seguinte não interromper a atual
+st.chat_input("Escreva sua pergunta sobre os dados do painel", key="chat_campo", on_submit=enviar,
+              disabled=pergunta is not None)
 
 
 def mostrar_medidas(info):
@@ -100,13 +104,18 @@ with col_chat:
     if not st.session_state["chat_mensagens"] and not pergunta:
         st.markdown("**Sugestões para começar:**")
         for i, texto in enumerate(SUGESTOES):
-            st.button(texto, key=f"sugestao_{i}", on_click=usar_sugestao, args=(texto,))
+            st.button(texto, key=f"sugestao_{i}", on_click=enviar, args=(texto,))
 
     for msg in st.session_state["chat_mensagens"]:
         with st.chat_message(msg["role"]):
             st.markdown(msg["content"])
             if msg.get("info"):
                 mostrar_medidas(msg["info"])
+
+    if st.session_state["chat_erro"]:
+        pergunta_com_erro, erro = st.session_state["chat_erro"]
+        st.error(f"Não consegui responder \"{pergunta_com_erro}\". {erro}")
+        st.session_state["chat_erro"] = None
 
     if pergunta:
         with st.chat_message("user"):
@@ -118,17 +127,17 @@ with col_chat:
                     pergunta, st.session_state["chat_mensagens"], st.session_state["chat_notas"],
                     memoria=memoria, motor=motor,
                 )
-            if erro:
-                # a pergunta não entra no histórico: a pessoa pode tentar de novo
-                st.error(erro)
-            else:
-                st.markdown(resposta["resposta"])
-                mostrar_medidas(resposta)
-                st.session_state["chat_mensagens"] += [
-                    {"role": "user", "content": pergunta},
-                    {"role": "assistant", "content": resposta["resposta"], "info": resposta},
-                ]
-                st.session_state["chat_notas"] = resposta["notas"]
+        if erro:
+            # a pergunta não entra no histórico: a pessoa pode tentar de novo
+            st.session_state["chat_erro"] = (pergunta, erro)
+        else:
+            st.session_state["chat_mensagens"] += [
+                {"role": "user", "content": pergunta},
+                {"role": "assistant", "content": resposta["resposta"], "info": resposta},
+            ]
+            st.session_state["chat_notas"] = resposta["notas"]
+        st.session_state["chat_em_andamento"] = None
+        st.rerun()
 
     if st.session_state["chat_mensagens"]:
         st.caption("As respostas são escritas por um modelo de linguagem a partir dos números do painel, que são "
