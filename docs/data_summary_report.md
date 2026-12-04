@@ -1,8 +1,8 @@
-# Data Summary Report - Painel ODS 6 (revisão do TP5)
+# Data Summary Report - Painel ODS 6 (versão final)
 
 **Autor:** Luis Claudio de Jesus · Projeto de Bloco: IA Aplicada (INFNET)
 
-Esta revisão acrescenta ao relatório do TP3 o que o projeto passou a fazer com os dados: as análises derivadas (tendência, meta de 2033, índice de prioridade), os dados produzidos pela IA (tema, sentimento e resumo das notícias), os fatos que o assistente lê e os dados de avaliação.
+Versão final do relatório. Parte do relatório do TP3 e acrescenta o que o projeto passou a fazer com os dados: as análises derivadas (tendência, meta de 2033, índice de prioridade e correlação entre falta de saneamento e internações), os dados produzidos pela IA (tema, sentimento e resumo das notícias), os fatos que o assistente lê e os dados de avaliação. Como esses dados viram modelo e resposta está no [Model Report](model_report.md); o resultado final está no [Exit Report](exit_report.md).
 
 ## 1. Fontes de dados
 
@@ -56,7 +56,7 @@ Evolução ao longo dos TPs: no TP1 só havia uma amostra do IBGE; no TP2 entrou
 
 `observacoes.csv`: `id`, `sigla`, `autor`, `tipo` (campo/correção/sugestão), `texto`, `enviado_em`.
 
-### 3.2 Dados derivados pela análise (TP5, calculados em `src/analise.py`, não gravados)
+### 3.2 Dados derivados pela análise (calculados em `src/analise.py`, não gravados)
 
 | Campo | Como é calculado | Mín. | Média | Máx. |
 |---|---|---|---|---|
@@ -67,6 +67,7 @@ Evolução ao longo dos TPs: no TP1 só havia uma amostra do IBGE; no TP2 entrou
 | meta_esgoto_ano / situação | ano em que a % sem esgoto chega a 10% | 2 já cumprem, 2 no prazo, 13 atrasadas, 10 não chegam | | |
 | quebras | anos com salto de mais de 10 p.p. em relação ao ano anterior | 13 UFs com pelo menos um salto (ex.: AP 2022 e 2024, PI 2024) | | |
 | indice (prioridade) | média ponderada de cobertura, ritmo e saúde, cada um normalizado de 0 a 100 entre as UFs | 6,8 (SP) | 44,5 | 96,3 (MA) |
+| correlação (página Evolução) | correlação de Pearson, entre as 27 UFs e ano a ano, da % sem água ou sem esgoto com as internações por 10 mil (`correlacao()` em `src/analise.py`) | água: 0,62 (2010) → 0,18 (2024) | | esgoto: 0,57 (2010) → -0,06 (2024) |
 
 ### 3.3 Dados produzidos pela IA e pela avaliação (TP5)
 

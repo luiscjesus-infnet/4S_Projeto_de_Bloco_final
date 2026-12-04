@@ -1,8 +1,8 @@
-# Project Charter - Painel ODS 6 (revisão do TP5)
+# Project Charter - Painel ODS 6 (versão final)
 
 **Autor:** Luis Claudio de Jesus · Projeto de Bloco: IA Aplicada (INFNET)
 
-Histórico: versão inicial no TP1, revisada no TP3 (pergunta de negócio afiada) e no TP4 (escolha do modelo de linguagem, em `TP4_Luis_Claudio_de_Jesus.md`, item 1). Nesta revisão, fecho o ciclo: o objetivo do TP3 ("gerar o resumo de prioridades em texto com LLM") virou um assistente com memória, apoiado em análises feitas em Python.
+Histórico: versão inicial no TP1, revisada no TP3 (pergunta de negócio afiada), no TP4 (escolha do modelo de linguagem) e no TP5 (o objetivo do TP3, "gerar o resumo de prioridades em texto com LLM", virou um assistente com memória, apoiado em análises feitas em Python). Esta é a versão final, que fecha o projeto. Os outros artefatos estão em [`data_summary_report.md`](data_summary_report.md), [`model_report.md`](model_report.md) e [`exit_report.md`](exit_report.md).
 
 | Campo | Conteúdo |
 |---|---|
@@ -68,22 +68,25 @@ Por que isso importa em Ciência de Dados: o modelo de linguagem é a última ca
 | TP3 | multipáginas, Selenium, FastAPI, documentação revisada, plano de LLM | entregue |
 | TP4 | LLM local na API e no painel: tema, sentimento e resumo (`POST /processar_texto`) | entregue |
 | TP5 | índice de prioridade e metas de 2033; assistente com memória (`POST /conversar`); notícias com IA; painel final | entregue |
-| Final (dez/2026) | projeto completo + apresentação | em preparação |
+| Final (dez/2026) | artefatos finais do TDSP (Model Report e Exit Report), script para subir tudo com um comando, nuvem de palavras e correlação entre saneamento e internações, painel publicado | entregue (apresentação em 10 ou 17/12) |
 
-## Etapas do TDSP neste projeto
+## Etapas do TDSP e do CRISP-DM neste projeto
 
-| Etapa do TDSP | O que fiz | Onde está |
-|---|---|---|
-| Business Understanding | pergunta de negócio, público, ODS, KPIs, riscos | este Charter |
-| Data Acquisition & Understanding | API do IBGE, BeautifulSoup, Selenium; tratamento e dicionário de dados | `src/coleta_*.py`, `src/ibge.py`, `src/dados.py`, Data Summary Report |
-| Modeling | tendência, projeção da meta, índice de prioridade; modelo de linguagem escolhido por benchmark (TP4) e memória escolhida por avaliação (TP5) | `src/analise.py`, `src/benchmark_llm.py`, `src/avaliar_memoria.py`, `data/avaliacao/` |
-| Deployment | painel Streamlit (10 páginas) e API FastAPI (13 rotas), modelo local ou serviço externo | `app.py`, `paginas/`, `api/` |
-| Customer Acceptance | conferência com a rubrica, testes da API e da conversa, limites assumidos | documento do TP5 (itens 2.8, 2.10 e 4) |
+Usei o TDSP como guia. A coluna do CRISP-DM mostra a fase equivalente, porque as duas metodologias seguem o mesmo ciclo.
+
+| Etapa do TDSP | Fase do CRISP-DM | O que fiz | Onde está |
+|---|---|---|---|
+| Business Understanding | 1. Entendimento do negócio | pergunta de negócio, público, ODS, KPIs, riscos | este Charter |
+| Data Acquisition & Understanding | 2. Entendimento dos dados e 3. Preparação dos dados | API do IBGE, BeautifulSoup e Selenium; conversão de números, junção das UFs, marcação de saltos; dicionário de dados | `src/coleta_*.py`, `src/ibge.py`, `src/dados.py`, [Data Summary Report](data_summary_report.md) |
+| Modeling | 4. Modelagem e 5. Avaliação | tendência, meta de 2033, índice de prioridade e correlação; modelo de linguagem escolhido por benchmark e memória escolhida por avaliação | `src/analise.py`, `src/benchmark_llm.py`, `src/avaliar_memoria.py`, `data/avaliacao/`, [Model Report](model_report.md) |
+| Deployment | 6. Implantação | painel Streamlit (10 páginas, também publicado no Streamlit Cloud), API FastAPI (13 rotas), `iniciar.py` para subir tudo com um comando | `app.py`, `paginas/`, `api/`, `iniciar.py`, `README.md` |
+| Customer Acceptance | 5. Avaliação (do ponto de vista do negócio) | KPIs medidos, testes da API e da conversa, limites assumidos | [Exit Report](exit_report.md) |
 
 ## Estrutura de pastas
 
 ```
-4S_Projeto_de_Bloco_tp5/
+4S_Projeto_de_Bloco_final/
+├── iniciar.py                  # sobe a API e o painel com um comando (baixa o modelo na 1ª vez)
 ├── app.py                      # roteador do Streamlit (menu e estado comum)
 ├── paginas/                    # inicio, prioridades, panorama, evolucao, noticias,
 │                               # assistente, analise_ia, como_funciona_ia, api_projeto, arquivos
@@ -107,7 +110,7 @@ Por que isso importa em Ciência de Dados: o modelo de linguagem é a última ca
 │   ├── raw/                    # HTML bruto das coletas (fora do Git)
 │   ├── processed/              # CSV/JSON que o painel e a API leem
 │   └── avaliacao/              # banco de provas (TP4), conversa de teste e resultados (TP5)
-├── docs/                       # documentos dos TPs, este Charter e o Data Summary Report
+├── docs/                       # Charter, Data Summary, Model Report, Exit Report, documento final e documentos dos TPs
 ├── .env.exemplo                # modelo de configuração do serviço externo (sem chave)
 └── requirements*.txt
 ```
