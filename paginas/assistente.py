@@ -46,7 +46,7 @@ st.caption(
 status, erro = cliente_api.motores()
 if erro:
     st.error(erro)
-    st.info("O assistente depende da API do projeto. Na raiz do projeto: `uvicorn api.main:app`. "
+    st.info("O assistente depende da API do projeto. Na raiz do projeto: `python iniciar.py` (ou `uvicorn api.main:app`). "
             "As outras páginas do painel continuam funcionando.")
     st.stop()
 

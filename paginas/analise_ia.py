@@ -14,7 +14,7 @@ st.markdown(
 status, erro = cliente_api.status_modelo()
 if erro:
     st.error(erro)
-    st.info("Para subir a API, na raiz do projeto: `uvicorn api.main:app`. As outras páginas continuam funcionando.")
+    st.info("Para subir a API, na raiz do projeto: `python iniciar.py` (ou `uvicorn api.main:app`). As outras páginas continuam funcionando.")
     st.stop()
 if status["carregado"]:
     st.success(
