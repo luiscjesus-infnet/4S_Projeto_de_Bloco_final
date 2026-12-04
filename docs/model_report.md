@@ -24,7 +24,7 @@ Algumas escolhas e por quê:
 - **Tendência pela reta dos 15 anos**, e não só por 2010 e 2024: 13 UFs têm pelo menos um salto de mais de 10 pontos de um ano para o outro (ex.: Amapá de 59,9% para 28,7% sem água em 2024). Com a reta, um ano isolado pesa menos. Os saltos ficam marcados e aparecem na ficha de cada UF.
 - **Projeção linear** é uma simplificação: obra de saneamento não anda em ritmo constante. Uso a projeção para comparar UFs entre si ("no ritmo atual"), não como previsão de ano exato. Com 15 pontos por UF, um modelo mais complexo não traria ganho que eu conseguisse justificar, e perderia a explicação simples.
 - **Resultado**: Maranhão (96,3), Acre (73,4), Pará (71,9), Rondônia (67,3) e Amapá (59,5) são as 5 primeiras.
-- **Robustez**: testei 4 cenários de pesos (só cobertura, só ritmo, só saúde e cobertura com peso dobrado). O Maranhão fica entre os 5 primeiros em todos e o Acre em 3. A ordem não depende de um ajuste fino.
+- **E se os pesos mudarem?** Testei 4 cenários de pesos (só cobertura, só ritmo, só saúde e cobertura com peso dobrado). O Maranhão fica entre os 5 primeiros em todos e o Acre em 3. A ordem não depende de um ajuste fino.
 
 ## 2. Correlação entre falta de saneamento e internações
 
